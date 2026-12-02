@@ -43,8 +43,6 @@ section{padding-top:30px}
 .cats .p{color:var(--mute);font-size:.9rem;min-width:36px;text-align:right}
 .cats a::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg)}
 .sw{width:14px;height:14px;border-radius:4px}
-.claimchip{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none;font-size:.95rem}
-.claimchip b{color:var(--good)}
 /* sticky nav */
 nav{position:sticky;top:0;z-index:5;margin:18px -16px 0;padding:8px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
@@ -110,11 +108,6 @@ tr.est td{color:var(--mute)}
 .facts b{display:block;font-size:1.2rem}.facts span{font-size:.8rem;color:var(--mute)}
 .verdict{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:.92rem}
 .verdict b{color:var(--good)}
-.claim{display:grid;gap:10px}
-.claim .amt{font-size:1.3rem;font-weight:700;color:var(--good)}
-.claim h3{font-size:1rem;margin:2px 0 4px}
-.claim p{margin:0;color:var(--ink2);font-size:.92rem}
-.claim .act{margin-top:8px;font-size:.9rem;color:var(--ink)}
 footer{margin-top:30px;color:var(--mute);font-size:.8rem}
 @media (min-width:700px){.hero .big{font-size:3.6rem}main{padding-top:36px}}
 </style>
@@ -135,11 +128,10 @@ footer{margin-top:30px;color:var(--mute);font-size:.8rem}
 <li><a href="#car"><i class="sw c"></i><span class="n">Car charging<small>since Aug 2025</small></span><b>$781</b><span class="p">28%</span></a></li>
 <li><a href="#ac"><i class="sw a"></i><span class="n">AC and heat<small>follows the weather</small></span><b>$749</b><span class="p">27%</span></a></li>
 </ul>
-<a class="claimchip" href="#claim"><span>2 rewards to check</span><b>up to $210 a year &rsaquo;</b></a>
 </header>
 
 <nav aria-label="Sections"><ul>
-<li><a href="#bills">Bills</a></li><li><a href="#car">Charging</a></li><li><a href="#ac">AC</a></li><li><a href="#claim">Rewards</a></li>
+<li><a href="#bills">Bills</a></li><li><a href="#car">Charging</a></li><li><a href="#ac">AC</a></li>
 </ul></nav>
 
 <section id="bills">
@@ -241,15 +233,6 @@ footer{margin-top:30px;color:var(--mute);font-size:.8rem}
 <div><b>7.1</b><span>kWh a day</span></div>
 <div><b>$1.95</b><span>a day</span></div>
 <div><b>$59</b><span>a month</span></div>
-</div>
-</section>
-
-<section id="claim">
-<h2>Rewards to check</h2>
-<p class="lead">Free money. Nothing else checked out: the time&#8209;of&#8209;use rate costs more and new appliances don&rsquo;t pay back.</p>
-<div class="claim">
-<div class="panel"><span class="amt">up to $110 a year</span><h3>LADWP thermostat rewards</h3><p>$55 for summer and $55 for winter. You joined in July 2025. The new thermostat (March 2026) shows no events since.</p><p class="act">Check that summer 2026 was paid. If not, re-link the thermostat in the Nest app.</p></div>
-<div class="panel"><span class="amt">$50 + up to $50 a year</span><h3>ChargePerks</h3><p>Link the car charger. Charging may start later on a few summer evenings.</p></div>
 </div>
 </section>
 
