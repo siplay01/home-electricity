@@ -102,7 +102,6 @@ th{font-size:.75rem;color:var(--mute);font-weight:500;text-align:right;padding:6
 td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 tr.est td{color:var(--mute)}
-/* house, claim */
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .facts div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .facts b{display:block;font-size:1.2rem}.facts span{font-size:.8rem;color:var(--mute)}
@@ -219,9 +218,9 @@ footer{margin-top:30px;color:var(--mute);font-size:.8rem}
 <div class="panel">
 <p style="margin:0 0 10px;color:var(--ink2);font-size:.92rem">AC cost for one day, by the outdoor high</p>
 <ul class="pl"><li><span class=d>under 80&deg;</span><span class=pb><i style='width:3.5%'></i></span><b>$0.24</b><span class=why>0.3 h of AC</span></li><li><span class=d>80&ndash;90&deg;</span><span class=pb><i style='width:25.5%'></i></span><b>$1.75</b><span class=why>2.2 h of AC</span></li><li><span class=d>90&ndash;95&deg;</span><span class=pb><i style='width:49.2%'></i></span><b>$3.37</b><span class=why>4.2 h of AC</span></li><li><span class=d>95&ndash;100&deg;</span><span class=pb><i style='width:80.6%'></i></span><b>$5.53</b><span class=why>6.9 h of AC</span></li><li><span class=d>100&deg; and up</span><span class=pb><i style='width:95.8%'></i></span><b>$6.57</b><span class=why>8.1 h of AC</span></li></ul>
-<p class="verdict"><b>The heat pump is fine.</b> On 100&deg; days it runs 8 to 10 hours and holds the set temperature. Backup heat never turned on. A new unit would save under $100 a year, so it doesn&rsquo;t pay back.</p>
+<p class="verdict"><b>The heat pump is fine.</b> On 100&deg; days it runs 8 to 10 hours and holds the set temperature. Backup heat never turned on between March and November.</p>
 <details class="more"><summary>Where this comes from</summary>
-<p>Nest thermostat, Mar 13 to Nov 30, 2026: 568 hours of AC. Each hour uses 2.5 kWh, about 32&cent; a kWh today. Winter heating is not covered yet: the old thermostat&rsquo;s history went with the March warranty swap.</p>
+<p>Nest thermostat, Mar 13 to Nov 30, 2026: 568 hours of AC. Each hour uses 2.5 kWh, about 32&cent; a kWh today. Winter heating is not covered: the Nest export has no data before Mar 13, 2026.</p>
 </details>
 </div>
 </section>
