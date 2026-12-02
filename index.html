@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Home electricity, 2025&ndash;2026</title>
+<style>
+:root{
+ --bg:#f3f4f6;--panel:#ffffff;--ink:#16191d;--ink2:#4a525c;--mute:#6b7380;--line:#e3e6ea;--track:#eceef1;
+ --h:#0072b2;--c:#e69f00;--a:#cc79a7;--link:#0b5f96;--good:#1f7a4d;--sel:#cfe3f3}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#0f1113;--panel:#181b1f;--ink:#eceef1;--ink2:#b9c0c8;--mute:#8d95a0;--line:#2a2f35;--track:#23272c;
+ --h:#56b4e9;--c:#f0b54a;--a:#e39ac4;--link:#7cc3ee;--good:#6cc79a;--sel:#21445c}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--sel)}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:6px}
+main{max-width:640px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px 48px}
+h1{font-size:1.05rem;font-weight:600;margin:0;color:var(--ink2)}
+h2{font-size:1.25rem;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+.lead{color:var(--ink2);margin:0 0 14px}
+section{padding-top:30px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+/* hero */
+.hero .big{font-size:3rem;font-weight:700;letter-spacing:-.03em;line-height:1;margin:14px 0 6px}
+.hero .sub{color:var(--ink2);margin:0}
+.stats{display:flex;gap:10px;margin:16px 0 0}
+.stats div{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-size:1.25rem}
+.stats span{font-size:.82rem;color:var(--mute)}
+.share{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:18px 0 6px;gap:2px}
+.share i{display:block}
+.h{background:var(--h)}.c{background:var(--c)}.a{background:var(--a)}
+.cats{list-style:none;margin:0;padding:0}
+.cats a{display:grid;grid-template-columns:14px 1fr auto auto 12px;align-items:center;gap:10px;min-height:48px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.cats li:last-child a{border-bottom:0}
+.cats .n{font-weight:500}.cats .n small{display:block;color:var(--mute);font-size:.8rem;font-weight:400}
+.cats b{font-size:1.05rem}
+.cats .p{color:var(--mute);font-size:.9rem;min-width:36px;text-align:right}
+.cats a::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg)}
+.sw{width:14px;height:14px;border-radius:4px}
+.claimchip{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none;font-size:.95rem}
+.claimchip b{color:var(--good)}
+/* sticky nav */
+nav{position:sticky;top:0;z-index:5;margin:18px -16px 0;padding:8px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+nav a{display:block;padding:8px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.9rem;white-space:nowrap}
+/* bills */
+.bill{border-bottom:1px solid var(--line)}
+.bill:last-child{border-bottom:0}
+.bill summary{display:grid;grid-template-columns:86px 1fr 52px 12px;align-items:center;gap:10px;min-height:46px;cursor:pointer;list-style:none}
+.bill summary::-webkit-details-marker{display:none}
+.bill summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.bill[open] summary::after{transform:rotate(-135deg)}
+.d{font-size:.86rem;color:var(--ink2);line-height:1.2}
+.d em{font-style:normal;color:var(--mute)}
+.bar{display:flex;height:14px;gap:1px}
+.bar i{display:block;height:100%}.bar i:first-child{border-radius:3px 0 0 3px}.bar i:last-child{border-radius:0 3px 3px 0}
+.bar .h{background:var(--h)}.bar .c{background:var(--c)}.bar .a{background:var(--a)}
+.v{text-align:right;font-weight:600}
+.bill.est .bar i{opacity:.4}.bill.est .v{color:var(--mute)}
+.dates{margin:2px 0 6px;font-size:.82rem;color:var(--mute)}
+.split-list{list-style:none;margin:0 0 10px;padding:0}
+.split-list li{display:grid;grid-template-columns:12px 1fr auto;column-gap:10px;align-items:baseline;padding:3px 0;font-size:.92rem}
+.split-list li span{grid-column:2/4;font-size:.8rem;color:var(--mute)}
+.split-list i{width:10px;height:10px;border-radius:3px;align-self:center}
+.sw-h{background:var(--h)}.sw-c{background:var(--c)}.sw-a{background:var(--a)}
+.tip{margin:0 0 12px;font-size:.82rem;color:var(--ink2);background:var(--bg);border-radius:8px;padding:6px 10px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--mute);margin:10px 0 0}
+.key span{display:flex;align-items:center;gap:6px}.key i{width:10px;height:10px;border-radius:3px}
+/* price bars */
+.now{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.now .big{font-size:2.6rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.now span{color:var(--ink2)}
+.range{display:flex;justify-content:space-between;margin:12px 0 0;font-size:.9rem;color:var(--ink2)}
+.range b{color:var(--ink)}
+.causes{display:flex;gap:8px;margin:14px 0 0}
+.causes div{flex:1;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:.84rem;color:var(--ink2)}
+.causes b{display:block;font-size:1.15rem;color:var(--ink)}
+.pl{list-style:none;margin:0;padding:0}
+.pl li{display:grid;grid-template-columns:86px 1fr 52px;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.pl li:last-child{border-bottom:0}
+.pb{height:10px;background:var(--track);border-radius:5px;overflow:hidden}
+.pb i{display:block;height:100%;background:var(--c);border-radius:5px}
+.pl b{text-align:right}
+.pl .why{grid-column:2/4;font-size:.78rem;color:var(--mute)}
+.pl li.est .pb i{opacity:.45}
+.pl li.lo .why,.pl li.hi .why{color:var(--ink2);font-weight:500}
+#ac .pb i{background:var(--a)}
+.scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);margin:6px 0 0 96px;padding-right:62px}
+/* folds */
+details.more{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+details.more summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;color:var(--link);font-weight:500}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+details.more[open] summary::after{transform:rotate(-135deg)}
+details.more p,details.more li{font-size:.9rem;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{font-size:.75rem;color:var(--mute);font-weight:500;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tr.est td{color:var(--mute)}
+/* house, claim */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-size:1.2rem}.facts span{font-size:.8rem;color:var(--mute)}
+.verdict{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:.92rem}
+.verdict b{color:var(--good)}
+.claim{display:grid;gap:10px}
+.claim .amt{font-size:1.3rem;font-weight:700;color:var(--good)}
+.claim h3{font-size:1rem;margin:2px 0 4px}
+.claim p{margin:0;color:var(--ink2);font-size:.92rem}
+.claim .act{margin-top:8px;font-size:.9rem;color:var(--ink)}
+footer{margin-top:30px;color:var(--mute);font-size:.8rem}
+@media (min-width:700px){.hero .big{font-size:3.6rem}main{padding-top:36px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero" id="top">
+<h1>Home electricity &middot; LADWP</h1>
+<p class="big">$2,761</p>
+<p class="sub">paid for electricity in 11 bills, Jan 2025 to Sep 2026 (21 months)</p>
+<div class="stats">
+<div><b>$133</b><span>a month on average</span></div>
+<div><b>$356</b><span>next bill, estimate (due early Dec)</span></div>
+</div>
+<div class="share" aria-hidden="true"><i class="h" style="width:45%"></i><i class="c" style="width:28%"></i><i class="a" style="width:27%"></i></div>
+<ul class="cats">
+<li><a href="#house"><i class="sw h"></i><span class="n">Always on<small>fridge, lights, computers</small></span><b>$1,231</b><span class="p">45%</span></a></li>
+<li><a href="#car"><i class="sw c"></i><span class="n">Car charging<small>since Aug 2025</small></span><b>$781</b><span class="p">28%</span></a></li>
+<li><a href="#ac"><i class="sw a"></i><span class="n">AC and heat<small>follows the weather</small></span><b>$749</b><span class="p">27%</span></a></li>
+</ul>
+<a class="claimchip" href="#claim"><span>2 rewards to check</span><b>up to $210 a year &rsaquo;</b></a>
+</header>
+
+<nav aria-label="Sections"><ul>
+<li><a href="#bills">Bills</a></li><li><a href="#car">Charging</a></li><li><a href="#ac">AC</a></li><li><a href="#claim">Rewards</a></li>
+</ul></nav>
+
+<section id="bills">
+<h2>Every bill</h2>
+<p class="lead">Summer bills are the big ones. Tap a bill to see what was in it.</p>
+<div class="panel">
+<details class="bill "><summary><span class=d>Jan&ndash;Feb &rsquo;25</span>
+<span class=bar><i class=h style="width:10.14%"></i><i class=c style="width:0.00%"></i><i class=a style="width:7.66%"></i></span>
+<span class=v>$88</span></summary>
+<p class=dates>Jan 7 &ndash; Feb 3 &rsquo;25 &middot; 28 days &middot; 349 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$50</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>&ndash;</b><span>no home charger yet</span></li>
+<li><i class=sw-a></i>AC and heat<b>$38</b><span>stayed under 1,000 kWh</span></li></ul></details><details class="bill "><summary><span class=d>Feb&ndash;Apr &rsquo;25</span>
+<span class=bar><i class=h style="width:21.00%"></i><i class=c style="width:0.00%"></i><i class=a style="width:18.17%"></i></span>
+<span class=v>$194</span></summary>
+<p class=dates>Feb 4 &ndash; Apr 2 &rsquo;25 &middot; 58 days &middot; 768 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$104</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>&ndash;</b><span>no home charger yet</span></li>
+<li><i class=sw-a></i>AC and heat<b>$90</b><span>stayed under 1,000 kWh</span></li></ul></details><details class="bill "><summary><span class=d>Apr&ndash;Jun &rsquo;25</span>
+<span class=bar><i class=h style="width:22.33%"></i><i class=c style="width:0.00%"></i><i class=a style="width:8.07%"></i></span>
+<span class=v>$150</span></summary>
+<p class=dates>Apr 3 &ndash; Jun 1 &rsquo;25 &middot; 60 days &middot; 580 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$111</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>&ndash;</b><span>no home charger yet</span></li>
+<li><i class=sw-a></i>AC and heat<b>$40</b><span>stayed under 1,000 kWh</span></li></ul></details><details class="bill "><summary><span class=d>Jun&ndash;Jul &rsquo;25</span>
+<span class=bar><i class=h style="width:22.86%"></i><i class=c style="width:0.00%"></i><i class=a style="width:3.55%"></i></span>
+<span class=v>$131</span></summary>
+<p class=dates>Jun 2 &ndash; Jul 30 &rsquo;25 &middot; 59 days &middot; 484 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$113</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>&ndash;</b><span>no home charger yet</span></li>
+<li><i class=sw-a></i>AC and heat<b>$18</b><span>stayed under 1,000 kWh</span></li></ul></details><details class="bill "><summary><span class=d>Aug&ndash;Sep &rsquo;25</span>
+<span class=bar><i class=h style="width:24.30%"></i><i class=c style="width:13.75%"></i><i class=a style="width:26.60%"></i></span>
+<span class=v>$320</span></summary>
+<p class=dates>Jul 31 &ndash; Sep 30 &rsquo;25 &middot; 62 days &middot; 1,142 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$120</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>$68</b><span>220 kWh &middot; 30.9&cent;/kWh</span></li>
+<li><i class=sw-a></i>AC and heat<b>$132</b><span>142 kWh over 1,000 (Tier 2)</span></li></ul><p class=tip>Charger installed Aug 1</p></details><details class="bill "><summary><span class=d>Oct&ndash;Dec &rsquo;25</span>
+<span class=bar><i class=h style="width:26.63%"></i><i class=c style="width:15.33%"></i><i class=a style="width:1.16%"></i></span>
+<span class=v>$213</span></summary>
+<p class=dates>Oct 1 &ndash; Dec 5 &rsquo;25 &middot; 66 days &middot; 769 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$132</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>$76</b><span>280 kWh &middot; 27.1&cent;/kWh</span></li>
+<li><i class=sw-a></i>AC and heat<b>$6</b><span>stayed under 1,000 kWh</span></li></ul></details><details class="bill "><summary><span class=d>Dec&ndash;Feb &rsquo;26</span>
+<span class=bar><i class=h style="width:24.05%"></i><i class=c style="width:27.06%"></i><i class=a style="width:14.45%"></i></span>
+<span class=v>$325</span></summary>
+<p class=dates>Dec 6 &ndash; Feb 3 &rsquo;26 &middot; 60 days &middot; 1,141 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$119</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>$134</b><span>459 kWh &middot; 29.2&cent;/kWh</span></li>
+<li><i class=sw-a></i>AC and heat<b>$72</b><span>141 kWh over 1,000 (Tier 2)</span></li></ul></details><details class="bill "><summary><span class=d>Feb&ndash;Mar &rsquo;26</span>
+<span class=bar><i class=h style="width:20.46%"></i><i class=c style="width:19.90%"></i><i class=a style="width:15.14%"></i></span>
+<span class=v>$275</span></summary>
+<p class=dates>Feb 4 &ndash; Mar 26 &rsquo;26 &middot; 51 days &middot; 964 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$101</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>$98</b><span>334 kWh &middot; 29.5&cent;/kWh</span></li>
+<li><i class=sw-a></i>AC and heat<b>$75</b><span>114 kWh over 1,000 (Tier 2)</span></li></ul></details><details class="bill "><summary><span class=d>Mar&ndash;Jun &rsquo;26</span>
+<span class=bar><i class=h style="width:26.53%"></i><i class=c style="width:17.63%"></i><i class=a style="width:0.00%"></i></span>
+<span class=v>$219</span></summary>
+<p class=dates>Mar 27 &ndash; Jun 2 &rsquo;26 &middot; 68 days &middot; 795 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$131</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>$87</b><span>325 kWh &middot; 26.9&cent;/kWh</span></li>
+<li><i class=sw-a></i>AC and heat<b>$0</b><span>stayed under 1,000 kWh</span></li></ul><p class=tip>Mildest: no AC, all Tier 1</p></details><details class="bill "><summary><span class=d>Jun&ndash;Aug &rsquo;26</span>
+<span class=bar><i class=h style="width:25.60%"></i><i class=c style="width:27.99%"></i><i class=a style="width:17.61%"></i></span>
+<span class=v>$352</span></summary>
+<p class=dates>Jun 3 &ndash; Aug 3 &rsquo;26 &middot; 62 days &middot; 1,192 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$127</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>$139</b><span>449 kWh &middot; 30.9&cent;/kWh</span></li>
+<li><i class=sw-a></i>AC and heat<b>$87</b><span>192 kWh over 1,000 (Tier 2)</span></li></ul></details><details class="bill "><summary><span class=d>Aug&ndash;Sep &rsquo;26</span>
+<span class=bar><i class=h style="width:24.91%"></i><i class=c style="width:36.12%"></i><i class=a style="width:38.97%"></i></span>
+<span class=v>$495</span></summary>
+<p class=dates>Aug 4 &ndash; Sep 30 &rsquo;26 &middot; 58 days &middot; 1,559 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$123</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>$179</b><span>503 kWh &middot; 35.5&cent;/kWh</span></li>
+<li><i class=sw-a></i>AC and heat<b>$193</b><span>559 kWh over 1,000 (Tier 2)</span></li></ul><p class=tip>Hottest bill: 29 days over 90&deg;</p></details><details class="bill est"><summary><span class=d>Oct&ndash;Nov &rsquo;26 <em>est.</em></span>
+<span class=bar><i class=h style="width:26.03%"></i><i class=c style="width:27.90%"></i><i class=a style="width:18.03%"></i></span>
+<span class=v>$356</span></summary>
+<p class=dates>Oct 1 &ndash; Nov 30 &rsquo;26 &middot; 61 days &middot; 1,173 kWh</p><ul class=split-list><li><i class=sw-h></i>Always on<b>$129</b><span>7.1 kWh a day</span></li><li><i class=sw-c></i>Car<b>$138</b><span>440 kWh &middot; 31.4&cent;/kWh</span></li>
+<li><i class=sw-a></i>AC and heat<b>$89</b><span>156 kWh over 1,000 (Tier 2)</span></li></ul><p class=tip>Estimate. Bill arrives early December</p></details>
+<div class="key"><span><i class="sw-h"></i>Always on</span><span><i class="sw-c"></i>Car</span><span><i class="sw-a"></i>AC and heat</span><span>Faded = estimate</span></div>
+</div>
+</section>
+
+<section id="car">
+<h2>Car charging</h2>
+<p class="lead">$781 for 2,570 kWh since Aug 2025, $56 a month.</p>
+<div class="panel">
+<div class="now"><span class="big">31.4&cent;</span><span>per kWh now (estimate), tax included</span></div>
+<div class="range"><span>Lowest <b>26.9&cent;</b></span><span>Average <b>30.4&cent;</b></span><span>Highest <b>35.5&cent;</b></span></div>
+<div class="causes">
+<div><b>+6.4&cent;</b>when a bill passes 1,000 kWh (Tier 2)</div>
+<div><b>+2.3&cent;</b>LADWP rate rises in one year</div>
+</div>
+</div>
+<div class="panel" style="margin-top:10px">
+<ul class="pl"><li class=''><span class=d>Aug&ndash;Sep &rsquo;25</span><span class=pb><i style='width:53.9%'></i></span><b>30.9&cent;</b><span class=why>65% Tier 2</span></li><li class=''><span class=d>Oct&ndash;Dec &rsquo;25</span><span class=pb><i style='width:19.0%'></i></span><b>27.1&cent;</b><span class=why>all Tier 1</span></li><li class=''><span class=d>Dec&ndash;Feb &rsquo;26</span><span class=pb><i style='width:38.0%'></i></span><b>29.2&cent;</b><span class=why>31% Tier 2</span></li><li class=''><span class=d>Feb&ndash;Mar &rsquo;26</span><span class=pb><i style='width:40.7%'></i></span><b>29.5&cent;</b><span class=why>34% Tier 2</span></li><li class='lo'><span class=d>Mar&ndash;Jun &rsquo;26</span><span class=pb><i style='width:16.9%'></i></span><b>26.9&cent;</b><span class=why>all Tier 1 &middot; lowest</span></li><li class=''><span class=d>Jun&ndash;Aug &rsquo;26</span><span class=pb><i style='width:53.2%'></i></span><b>30.9&cent;</b><span class=why>43% Tier 2</span></li><li class='hi'><span class=d>Aug&ndash;Sep &rsquo;26</span><span class=pb><i style='width:95.8%'></i></span><b>35.5&cent;</b><span class=why>all Tier 2 &middot; highest</span></li><li class='est'><span class=d>Oct&ndash;Nov &rsquo;26</span><span class=pb><i style='width:58.0%'></i></span><b>31.4&cent;</b><span class=why>35% Tier 2 &middot; bill not out yet</span></li></ul>
+<details class="more"><summary>By month</summary>
+<table><thead><tr><th>Month</th><th>kWh</th><th>Price</th><th>Cost</th></tr></thead><tbody><tr><td>Aug &rsquo;25</td><td>125</td><td>30.9&cent;</td><td>$39</td></tr><tr><td>Sep &rsquo;25</td><td>95</td><td>30.9&cent;</td><td>$29</td></tr><tr><td>Oct &rsquo;25</td><td>143</td><td>27.1&cent;</td><td>$39</td></tr><tr><td>Nov &rsquo;25</td><td>137</td><td>27.1&cent;</td><td>$37</td></tr><tr><td>Dec &rsquo;25</td><td>269</td><td>28.8&cent;</td><td>$78</td></tr><tr><td>Jan &rsquo;26</td><td>191</td><td>29.2&cent;</td><td>$56</td></tr><tr><td>Feb &rsquo;26</td><td>149</td><td>29.4&cent;</td><td>$44</td></tr><tr><td>Mar &rsquo;26</td><td>185</td><td>29.1&cent;</td><td>$54</td></tr><tr><td>Apr &rsquo;26</td><td>229</td><td>26.9&cent;</td><td>$61</td></tr><tr><td>May &rsquo;26</td><td>96</td><td>26.9&cent;</td><td>$26</td></tr><tr><td>Jun &rsquo;26</td><td>155</td><td>30.6&cent;</td><td>$47</td></tr><tr><td>Jul &rsquo;26</td><td>275</td><td>30.9&cent;</td><td>$85</td></tr><tr><td>Aug &rsquo;26</td><td>331</td><td>35.1&cent;</td><td>$116</td></tr><tr><td>Sep &rsquo;26</td><td>192</td><td>35.5&cent;</td><td>$68</td></tr><tr class=est><td>Oct &rsquo;26 est.</td><td>184</td><td>31.4&cent;</td><td>$58</td></tr><tr class=est><td>Nov &rsquo;26 est.</td><td>256</td><td>31.4&cent;</td><td>$80</td></tr></tbody></table>
+</details>
+<details class="more"><summary>How the price is counted</summary>
+<p>The car is counted as the last power the house used. Without it, the house would have stayed under 1,000 kWh, so when a bill goes over, the car pays the Tier 2 price first. Tier 1 is 29.1&cent; and Tier 2 is 35.5&cent; today, with the 10% city tax. Tier 1 was 26.7&cent; in 2025. Tier 2 has cost $70 extra in total.</p>
+</details>
+</div>
+</section>
+
+<section id="ac">
+<h2>AC and heat</h2>
+<p class="lead">$749 in total, $36 a month on average, $193 in the Aug&ndash;Sep 2026 bill alone.</p>
+<div class="panel">
+<p style="margin:0 0 10px;color:var(--ink2);font-size:.92rem">AC cost for one day, by the outdoor high</p>
+<ul class="pl"><li><span class=d>under 80&deg;</span><span class=pb><i style='width:3.5%'></i></span><b>$0.24</b><span class=why>0.3 h of AC</span></li><li><span class=d>80&ndash;90&deg;</span><span class=pb><i style='width:25.5%'></i></span><b>$1.75</b><span class=why>2.2 h of AC</span></li><li><span class=d>90&ndash;95&deg;</span><span class=pb><i style='width:49.2%'></i></span><b>$3.37</b><span class=why>4.2 h of AC</span></li><li><span class=d>95&ndash;100&deg;</span><span class=pb><i style='width:80.6%'></i></span><b>$5.53</b><span class=why>6.9 h of AC</span></li><li><span class=d>100&deg; and up</span><span class=pb><i style='width:95.8%'></i></span><b>$6.57</b><span class=why>8.1 h of AC</span></li></ul>
+<p class="verdict"><b>The heat pump is fine.</b> On 100&deg; days it runs 8 to 10 hours and holds the set temperature. Backup heat never turned on. A new unit would save under $100 a year, so it doesn&rsquo;t pay back.</p>
+<details class="more"><summary>Where this comes from</summary>
+<p>Nest thermostat, Mar 13 to Nov 30, 2026: 568 hours of AC. Each hour uses 2.5 kWh, about 32&cent; a kWh today. Winter heating is not covered yet: the old thermostat&rsquo;s history went with the March warranty swap.</p>
+</details>
+</div>
+</section>
+
+<section id="house">
+<h2>Always on</h2>
+<p class="lead">Fridge, lights, computers, Wi&#8209;Fi. Steady all year and already low.</p>
+<div class="facts">
+<div><b>7.1</b><span>kWh a day</span></div>
+<div><b>$1.95</b><span>a day</span></div>
+<div><b>$59</b><span>a month</span></div>
+</div>
+</section>
+
+<section id="claim">
+<h2>Rewards to check</h2>
+<p class="lead">Free money. Nothing else checked out: the time&#8209;of&#8209;use rate costs more and new appliances don&rsquo;t pay back.</p>
+<div class="claim">
+<div class="panel"><span class="amt">up to $110 a year</span><h3>LADWP thermostat rewards</h3><p>$55 for summer and $55 for winter. You joined in July 2025. The new thermostat (March 2026) shows no events since.</p><p class="act">Check that summer 2026 was paid. If not, re-link the thermostat in the Nest app.</p></div>
+<div class="panel"><span class="amt">$50 + up to $50 a year</span><h3>ChargePerks</h3><p>Link the car charger. Charging may start later on a few summer evenings.</p></div>
+</div>
+</section>
+
+<footer>
+<details class="more"><summary>How the bill is split</summary>
+<p>Always on is 7.1 kWh a day, what the house uses in mild months. Car is the charger&rsquo;s own meter, priced as the last power used. AC and heat is what is left. Before Aug 2025 there was no car. Electricity only, no sanitation fee. The next bill is estimated from Nest AC hours and the charger.</p>
+</details>
+<p>Updated Dec 2, 2026 &middot; <a href="#top">Back to top</a></p>
+</footer>
+</main>
+</body>
+</html>
