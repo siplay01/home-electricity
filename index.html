@@ -108,8 +108,18 @@ details.info{margin-top:4px}details.info summary{list-style:none;cursor:pointer;
 details.info summary::-webkit-details-marker{display:none}.ic{width:20px;height:20px;border-radius:50%;border:1.5px solid #315E93;display:grid;place-items:center;font:italic 700 12px Georgia,serif}details.info[open] .ic{background:#315E93;color:#fff}details.info p{margin:8px 0}
 .ovt td,.bd td{vertical-align:top}.ovt td:last-child{text-align:right}
 .incl{list-style:none;margin:8px 0 0;padding:0}.incl li{display:flex;gap:8px;align-items:baseline;font-size:.8rem;color:var(--muted);padding:2px 0}.incl .dot{flex:0 0 9px;height:9px;border-radius:2px;margin-top:4px}.miss{color:#A3402F;font-weight:600}
+.hl{font-size:13px;color:var(--muted);font-weight:600}
+.hrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:4px 0 0}
+.hamt{font-size:34px;font-weight:700;color:var(--navy);letter-spacing:-.3px;line-height:1.15}
+.hchg{font-size:17px;font-weight:700;white-space:nowrap}.hvs{font-size:14px;color:var(--muted)}.hvs b{color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:14px 0 6px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.strip .cell{padding:9px 12px;border-left:1px solid var(--border)}.strip .cell:first-child{border-left:0}
+.cell .cn{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}.cell .cv{font-size:17px;font-weight:700;color:var(--navy);margin:1px 0}.cell .ca{font-size:12.5px}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .cell:nth-child(odd){border-left:0}.strip .cell:nth-child(n+3){border-top:1px solid var(--border)}}
+.swipe{display:none;margin:10px 0 0}@media(max-width:640px){.swipe{display:block}}
+.whyw{overflow-x:auto;-webkit-overflow-scrolling:touch}.why{min-width:640px}.why td{vertical-align:top}.why td .small{display:block;color:var(--muted);font-weight:400}
 .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;white-space:nowrap}.tag.tar{background:#FFF1C2;color:#6B4E00}.tag.up{background:#FBE3DF;color:#A3402F}.tag.dn{background:#DDF1E4;color:#2E7D4F}.tag.len{background:#E8ECEF;color:#4A5560}
-.why th,.why td{overflow-wrap:normal}@media(max-width:560px){.why th:nth-child(2),.why td:nth-child(2),.why td .small{display:none}.why th,.why td{padding-left:4px;padding-right:4px}}
+.why th,.why td{overflow-wrap:normal}
 td.tar{color:#6B4E00;background:#FFF8E1}td.up{color:#A3402F}td.dn{color:#2E7D4F}td.len{color:#4A5560}
 .bigchg{display:flex;align-items:center;gap:8px;font-size:1.2rem;font-weight:800;margin:6px 0 2px}.bigchg span{font-size:.9rem;font-weight:500;color:var(--muted)}
 .ovc{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "num" "list" "info" "tab"}
@@ -270,20 +280,30 @@ function header(){
 function legend(ks){return '<div class="legend">'+ks.map(k=>'<span>'+sw(k)+NAME[k]+'</span>').join('')+'</div>'}
 const sg=v=>(v>=0?'+':'&minus;')+usd0(Math.abs(v));
 function whyBlock(){
- const sl=(a,e)=>{const A=new Date(dn(a)*864e5),E=new Date((dn(e)-1)*864e5);return MSH[A.getUTCMonth()]+'&ndash;'+MSH[E.getUTCMonth()]+' &rsquo;'+String(E.getUTCFullYear()).slice(2)};
- const rows=[],cl=v=>Math.abs(v)<100?'':v>0?'up':'dn';
- B.forEach((b,i)=>{if(!i)return;const p=B[i-1];let r=b.t1&&p.t1?b.t1/p.t1:1;if(Math.abs(r-1)<.005)r=1;const tar=p.amt*(r-1),len=p.amt*r*(b.days/p.days-1),d=b.amt-p.amt;rows.push({b:b,p:p,d:d,tar:tar,len:len,use:d-tar-len})});
- const last=rows[rows.length-1],dl=last.b.days-last.p.days;
+ const sl=(a,e)=>{const A=new Date(dn(a)*864e5),E=new Date((dn(e)-1)*864e5);return MSH[A.getUTCMonth()]+'&ndash;'+MSH[E.getUTCMonth()]+' '+E.getUTCFullYear()};
+ const rows=[],cl=v=>Math.abs(v)<100?'':v>0?'up':'dn',sn=v=>(v>=0?'+':'&minus;')+ni.format(Math.abs(v));
+ B.forEach((b,i)=>{if(!i)return;const p=B[i-1];let r=b.t1&&p.t1?b.t1/p.t1:1;if(Math.abs(r-1)<.005)r=1;const tar=p.amt*(r-1),len=p.amt*r*(b.days/p.days-1),d=b.amt-p.amt;rows.push({b:b,p:p,r:r,d:d,tar:tar,len:len,use:d-tar-len})});
+ const last=rows[rows.length-1],dl=last.b.days-last.p.days,dys=B.slice(-12).map(b=>b.days),avgD=Math.round(dys.reduce((a,b)=>a+b,0)/dys.length);
  let tags='';
  if(Math.abs(last.tar)>=100)tags+='<span class="tag tar">Tariff change '+sg(last.tar)+'</span>';
- if(Math.abs(last.use)>=100)tags+='<span class="tag '+(last.use>0?'up':'dn')+'">'+(last.use>0?'More use ':'Less use ')+sg(last.use)+'</span>';
- if(dl&&Math.abs(last.len)>=100)tags+='<span class="tag len">'+(dl>0?'Longer bill, '+dl+' more days ':'Shorter bill, '+(-dl)+' fewer days ')+sg(last.len)+'</span>';
- const tr=rows.slice(-12).reverse().map(r=>{const dd=r.b.days-r.p.days;return '<tr><td>'+sl(r.b.start,r.b.end)+'</td><td>'+usd0(r.b.amt)+'</td><td><b>'+sg(r.d)+'</b></td><td class="tar">'+sg(r.tar)+'</td><td class="'+cl(r.use)+'">'+sg(r.use)+'</td><td class="len">'+sg(r.len)+(dd?' <span class="small">('+(dd>0?'+':'&minus;')+Math.abs(dd)+'d)</span>':'')+'</td></tr>'}).join('');
- return '<section class="card"><h2>Why the bill changed</h2><p>Last full 2-month bill <b>'+usd0(last.b.amt)+'</b>, vs the bill before it: <b>'+sg(last.d)+'</b></p><div>'+tags+'</div>'+
-  '<table class="tb why"><tr><th>Bill</th><th>Total</th><th>vs bill before</th><th>Tariff change</th><th>Use</th><th>Bill length</th></tr>'+tr+'</table>'+
-  '<ul class="plain small muted" style="margin-top:10px"><li><span class="tag tar">Tariff change</span>LADWP changed the Tier 1 rate printed on the bill.</li>'+
-  '<li><span class="tag up">More use</span><span class="tag dn">Less use</span>more or less use per day, including use that went into Tier 2.</li>'+
-  '<li><span class="tag len">Bill length</span>the bill covered more or fewer days than the one before.</li><li>How: tariff = the bill before, priced at the new Tier 1 rate. Bill length = that, scaled to the new number of days. Use = what is left, so fixed fees and taxes count there too.</li></ul></section>';
+ if(Math.abs(last.use)>=100)tags+='<span class="tag '+(last.use>0?'up':'dn')+'">Use diff '+sg(last.use)+'</span>';
+ if(dl&&Math.abs(last.len)>=100)tags+='<span class="tag len">Days diff, '+Math.abs(dl)+(dl>0?' more days ':' fewer days ')+sg(last.len)+'</span>';
+ const tr=rows.slice(-12).reverse().map(r=>{const b=r.b,p=r.p,dd=b.days-p.days;
+  return '<tr><td><b>'+sl(b.start,b.end)+'</b><span class="small">'+b.days+' days'+(dd?', '+Math.abs(dd)+(dd>0?' more':' fewer'):', same')+'</span></td>'+
+   '<td><b>'+usd0(b.amt)+'</b><span class="small">'+sg(r.d)+'</span></td>'+
+   '<td>'+ni.format(b.kwh)+' kWh<span class="small">'+sn(b.kwh-p.kwh)+' kWh</span></td>'+
+   '<td class="'+cl(r.use)+'">'+sg(r.use)+'</td>'+
+   '<td class="tar">'+sg(r.tar)+'<span class="small">'+(r.r!==1?'Tier 1 '+(r.r>1?'+':'&minus;')+n1.format(Math.abs(r.r-1)*100)+'%':'no change')+'</span></td>'+
+   '<td class="len">'+sg(r.len)+'</td></tr>'}).join('');
+ return '<section class="card"><h2>Why the bill changed</h2>'+
+  '<p class="small muted">Each row compares a bill with the one before it. Bills run '+Math.min(...dys)+' to '+Math.max(...dys)+' days, '+avgD+' on average.</p>'+
+  '<p>Last full 2-month bill <b>'+usd0(last.b.amt)+'</b>, vs the bill before it: <b>'+sg(last.d)+'</b></p><div>'+tags+'</div>'+
+  '<p class="swipe small muted">Swipe the table sideways to see all columns.</p><div class="whyw"><table class="tb why"><tr><th>Bill</th><th>Total</th><th>Use</th><th>Use diff</th><th>Tariff change</th><th>Days diff</th></tr>'+tr+'</table></div>'+
+  '<ul class="plain small muted" style="margin-top:10px"><li><b>Total</b> and <b>Use</b>: this bill, and under it the change from the bill before.</li>'+
+  '<li><span class="tag up">Use diff</span>money from using more or less per day, including use that went into Tier 2. Red = more, green = less.</li>'+
+  '<li><span class="tag tar">Tariff change</span>money from LADWP changing the Tier 1 rate printed on the bill, with the rate change under it.</li>'+
+  '<li><span class="tag len">Days diff</span>money from the bill covering more or fewer days than the one before.</li>'+
+  '<li>How: tariff change = the bill before, priced at the new rate. Days diff = that, scaled to the new number of days. Use diff = what is left, so fixed fees and taxes count there too.</li></ul></section>';
 }
 const arrow=v=>{if(!isFinite(v))return '<span class="chg2 muted">'+NA+'</span>';const up=v>=0,c=up?'#A3402F':'#2E7D4F';return '<span class="chg2" style="color:'+c+'"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="'+(up?'M5 1 L9 8 L1 8 Z':'M5 9 L9 2 L1 2 Z')+'" fill="'+c+'"/></svg> '+(up?'+':'&minus;')+Math.abs(Math.round(v))+'%</span>'};
 const sl2=(a,e)=>{const A=new Date(dn(a)*864e5),E=new Date(dn(e)*864e5);return MSH[A.getUTCMonth()]+' '+A.getUTCDate()+' &ndash; '+MSH[E.getUTCMonth()]+' '+E.getUTCDate()+', '+E.getUTCFullYear()}; // dates as printed on the bills
@@ -292,16 +312,14 @@ function vOverview(){
  const avgK=k=>T[k]/12,lastK=k=>(k==='t'?lb.amt:lb.sp[k])/2,last=lastK('t'),avg=avgK('t'),pct=(last-avg)/avg*100;
  const sel='<label class="small muted" for="per">Average over</label> <select id="per" data-act="per" style="min-height:44px;font:inherit;border:1px solid var(--border);border-radius:10px;padding:4px 8px;background:#fff;color:var(--ink)">'+PERS.map(o=>'<option value="'+o[0]+'"'+(S.per===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
  const late=dn(D.updated)>dn(lb.end)+61,big=pct>=0,ac=big?'#A3402F':'#2E7D4F';
- let h='<section class="card ovc two"><div class="uname o-name">Electricity</div>'+'<div class="o-num"><p class="muted small" style="margin:10px 0 2px">Last bill, per month</p><div class="big">'+usd0(last)+'</div>'+
-  '<div class="bigchg" style="color:'+ac+'"><svg width="18" height="18" viewBox="0 0 10 10" aria-hidden="true"><path d="'+(big?'M5 1 L9 8 L1 8 Z':'M5 9 L9 2 L1 2 Z')+'" fill="'+ac+'"/></svg>'+(big?'Up ':'Down ')+Math.abs(Math.round(pct))+'% <span>vs average</span></div>'+
-  '<div class="avgline2">Average per month, '+(S.per==='l12'?'last 12 months':S.per)+': <b>'+usd0(avg)+'</b></div></div>'+
-  '<ul class="incl o-list"><li><span><b>LADWP bill</b>: '+sl2(lb.start,lb.end)+(late?' <span class="miss">next bill not on file yet</span>':'')+'</span></li></ul>'+
-  '<details class="info o-info"><summary><span class="ic" aria-hidden="true">i</span>How these numbers work</summary><div class="small muted">'+
+ const cell=(k,name)=>{const v=avgK(k)>0?(lastK(k)-avgK(k))/avgK(k)*100:NaN;return '<div class="cell"><div class="cn">'+sw(k)+name+'</div><div class="cv">'+usd0(lastK(k))+'</div><div class="ca">'+arrow(v)+' <span class="muted">avg '+usd0(avgK(k))+'</span></div></div>'};
+ let h='<section class="card"><div class="hl">Electricity: last bill, per month</div>'+
+  '<div class="hrow"><span class="hamt">'+usd0(last)+'</span><span class="hchg" style="color:'+ac+'">'+(big?'&#9650; Up ':'&#9660; Down ')+Math.abs(Math.round(pct))+'%</span><span class="hvs">vs <b>'+usd0(avg)+'</b> average, '+(S.per==='l12'?'last 12 months':S.per)+'</span></div>'+
+  '<div class="strip" style="--n:3">'+cell('a','Always on')+cell('c','Car charging')+cell('h','AC and heat')+'</div>'+
+  '<ul class="incl"><li><span><b>LADWP bill</b>: '+sl2(lb.start,lb.end)+(late?' <span class="miss">next bill not on file yet</span>':'')+'</span></li></ul>'+
+  '<details class="info"><summary><span class="ic" aria-hidden="true">i</span>How these numbers work</summary><div class="small muted">'+
    '<p>Full bill: <b>'+usd(lb.amt)+'</b> for '+lb.days+' days, tax included. LADWP bills every 2 months, so it is shown divided by 2.</p>'+
-   '<p>Average = all bills dated in the period divided by 12 ('+B.filter(inW).length+' bills). The arrow compares the last bill per month with that average.'+(S.per==='2025'?' The first bill starts Jan 7, 2025.':'')+'</p>'+sel+'</div></details>'+
-  '<div class="o-tab"><h3>Last bill by use, per month</h3><table class="tb ovt"><tr><th></th><th>Last bill /mo</th><th>Average /mo</th><th></th></tr>';
- ['a','c','h'].forEach(k=>{h+='<tr><td>'+sw(k)+NAME[k]+'</td><td>'+usd0(lastK(k))+'</td><td>'+usd0(avgK(k))+'</td><td>'+arrow(avgK(k)>0?(lastK(k)-avgK(k))/avgK(k)*100:NaN)+'</td></tr>'});
- h+='</table></div></section>';
+   '<p>Average = all bills dated in the period divided by 12 ('+B.filter(inW).length+' bills). Each arrow compares the last bill with its own average.'+(S.per==='2025'?' The first bill starts Jan 7, 2025.':'')+'</p>'+sel+'</div></details></section>';
  // billing dates
  const r6=B.slice(-6),cyc=Math.round(r6.reduce((a,b)=>a+b.days,0)/r6.length);
  const d=new Date((dn(lb.end)+cyc)*864e5),nextTxt=MSH[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear();
