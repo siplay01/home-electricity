@@ -36,7 +36,7 @@ nav.main button[aria-current=page]{color:var(--navy);font-weight:700;border-top-
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;min-width:0}
 .grid2{display:grid;gap:0 12px;grid-template-columns:minmax(0,1fr)}
 .uname{font-size:15px;font-weight:700;color:var(--navy)}
-.big{font-size:54px;line-height:1.05;font-weight:700;color:var(--navy);letter-spacing:-.5px}
+.big{font-size:42px;line-height:1.05;font-weight:700;color:var(--navy);letter-spacing:-.5px}
 .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .metric{border:1px solid var(--border);border-radius:10px;padding:8px 10px;min-width:0}
 .metric b{display:block;font-size:20px;color:var(--navy);line-height:1.2}
@@ -92,7 +92,7 @@ ul.plain li{margin-bottom:3px}
  .wrap{padding:20px 24px 48px}
  h1{font-size:24px}
  .seg{width:auto;min-width:520px}
- .big{font-size:62px}
+ .big{font-size:46px}
  .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(min-width:900px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -107,11 +107,14 @@ ul.plain li{margin-bottom:3px}
 details.info{margin-top:4px}details.info summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;color:#315E93;font-size:.9rem;font-weight:600}
 details.info summary::-webkit-details-marker{display:none}.ic{width:20px;height:20px;border-radius:50%;border:1.5px solid #315E93;display:grid;place-items:center;font:italic 700 12px Georgia,serif}details.info[open] .ic{background:#315E93;color:#fff}details.info p{margin:8px 0}
 .ovt td,.bd td{vertical-align:top}.ovt td:last-child{text-align:right}
-.incl{list-style:none;margin:8px 0 0;padding:0}.incl li{display:flex;gap:8px;align-items:baseline;font-size:.88rem;padding:3px 0}.incl .dot{flex:0 0 9px;height:9px;border-radius:2px;margin-top:4px}.miss{color:#A3402F;font-weight:600}
-.bigchg{display:flex;align-items:center;gap:8px;font-size:1.5rem;font-weight:800;margin:6px 0 2px}.bigchg span{font-size:.9rem;font-weight:500;color:var(--muted)}
-.ovc{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "list" "num" "info" "tab"}
+.incl{list-style:none;margin:8px 0 0;padding:0}.incl li{display:flex;gap:8px;align-items:baseline;font-size:.8rem;color:var(--muted);padding:2px 0}.incl .dot{flex:0 0 9px;height:9px;border-radius:2px;margin-top:4px}.miss{color:#A3402F;font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;white-space:nowrap}.tag.tar{background:#FFF1C2;color:#6B4E00}.tag.up{background:#FBE3DF;color:#A3402F}.tag.dn{background:#DDF1E4;color:#2E7D4F}.tag.len{background:#E8ECEF;color:#4A5560}
+.why th,.why td{overflow-wrap:normal}@media(max-width:560px){.why th:nth-child(2),.why td:nth-child(2),.why td .small{display:none}.why th,.why td{padding-left:4px;padding-right:4px}}
+td.tar{color:#6B4E00;background:#FFF8E1}td.up{color:#A3402F}td.dn{color:#2E7D4F}td.len{color:#4A5560}
+.bigchg{display:flex;align-items:center;gap:8px;font-size:1.2rem;font-weight:800;margin:6px 0 2px}.bigchg span{font-size:.9rem;font-weight:500;color:var(--muted)}
+.ovc{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "num" "list" "info" "tab"}
 .ovc .o-name{grid-area:name}.ovc .o-list{grid-area:list}.ovc .o-num{grid-area:num}.ovc .o-info{grid-area:info}.ovc .o-tab{grid-area:tab}
-@media(min-width:768px){.ovc.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto 1fr;column-gap:40px;grid-template-areas:"name tab" "list tab" "num tab" "info tab";align-items:start}
+@media(min-width:768px){.ovc.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto 1fr;column-gap:40px;grid-template-areas:"name tab" "num tab" "list tab" "info tab";align-items:start}
 .ovc.two .o-tab{padding-top:2px}.ovc .o-tab .ovt{margin-top:0}.ovc .o-tab h3{margin-top:0}}
 .avgline2{font-size:1rem;padding:6px 0 8px;border-bottom:1px solid var(--border)}
 </style>
@@ -254,7 +257,7 @@ function trendChart(){
  const rows=MCOST.filter(r=>(S.tr==='all'||r.m.startsWith(S.tr))&&r.t!=null);
  const series=['t','a','c','h'].map(k=>({name:NAME[k],col:COL[k],y:rows.map(r=>r[k]==null?null:r[k]/100)}));
  const rcs=rateChanges().filter(r=>S.tr==='all'||new Date(r.x*864e5).getUTCFullYear()===+S.tr);rcs.forEach((r,i)=>r.n=i+1);TRC=rcs;
- return {marks:rcs.map(r=>({x:r.x,n:r.n,col:'#A3402F'})),id:'tr'+S.tr,title:'Monthly cost',x:rows.map(r=>dn(r.m+'-15')),when:rows.map(r=>MONTHS[+r.m.slice(5)-1]+' '+r.m.slice(0,4)),brk:40,
+ return {marks:rcs.map(r=>({x:r.x,n:r.n,col:'#C99A06'})),id:'tr'+S.tr,title:'Monthly cost',x:rows.map(r=>dn(r.m+'-15')),when:rows.map(r=>MONTHS[+r.m.slice(5)-1]+' '+r.m.slice(0,4)),brk:40,
   axis:v=>'$'+(+v.toFixed(0)),fmt:v=>usd0(Math.round(v*100)),series:series};
 }
 
@@ -267,13 +270,20 @@ function header(){
 function legend(ks){return '<div class="legend">'+ks.map(k=>'<span>'+sw(k)+NAME[k]+'</span>').join('')+'</div>'}
 const sg=v=>(v>=0?'+':'&minus;')+usd0(Math.abs(v));
 function whyBlock(){
- const rows=[];
  const sl=(a,e)=>{const A=new Date(dn(a)*864e5),E=new Date((dn(e)-1)*864e5);return MSH[A.getUTCMonth()]+'&ndash;'+MSH[E.getUTCMonth()]+' &rsquo;'+String(E.getUTCFullYear()).slice(2)};
- B.forEach((b,i)=>{if(!i)return;const p=B[i-1],Pb=b.amt/b.kwh,Pp=p.amt/p.kwh;rows.push({b:b,act:b.amt,d:b.amt-p.amt,re:(Pb-Pp)*b.kwh,ue:(b.kwh-p.kwh)*Pp})});
- const last=rows[rows.length-1],tr=rows.slice(-12).reverse().map(r=>'<tr><td>'+sl(r.b.start,r.b.end)+'</td><td>'+usd0(r.act)+'</td><td>'+sg(r.d)+'</td><td>'+sg(r.re)+'</td><td>'+sg(r.ue)+'</td></tr>').join('');
- return '<section class="card"><h2>Why the bill changed</h2><p>The last bill was <b>'+usd0(last.act)+'</b>, '+sg(last.d)+' vs the bill before. Of that, <b>'+sg(last.re)+'</b> came from rates and <b>'+sg(last.ue)+'</b> from use.</p>'+
-  '<table class="tb why"><tr><th>Bill</th><th>Total</th><th>vs bill before</th><th>From rates</th><th>From use</th></tr>'+tr+'</table>'+
-  '<p class="small muted" style="margin-top:8px">Each bill vs the one before it. Price per kWh = bill total divided by kWh. "From rates" = change in price per kWh times this bill&rsquo;s use. "From use" = change in kWh at the old price. Bills cover different numbers of days, so a longer bill counts as more use. Rate increases are marked on the chart below.</p></section>';
+ const rows=[],cl=v=>Math.abs(v)<100?'':v>0?'up':'dn';
+ B.forEach((b,i)=>{if(!i)return;const p=B[i-1];let r=b.t1&&p.t1?b.t1/p.t1:1;if(Math.abs(r-1)<.005)r=1;const tar=p.amt*(r-1),len=p.amt*r*(b.days/p.days-1),d=b.amt-p.amt;rows.push({b:b,p:p,d:d,tar:tar,len:len,use:d-tar-len})});
+ const last=rows[rows.length-1],dl=last.b.days-last.p.days;
+ let tags='';
+ if(Math.abs(last.tar)>=100)tags+='<span class="tag tar">Tariff change '+sg(last.tar)+'</span>';
+ if(Math.abs(last.use)>=100)tags+='<span class="tag '+(last.use>0?'up':'dn')+'">'+(last.use>0?'More use ':'Less use ')+sg(last.use)+'</span>';
+ if(dl&&Math.abs(last.len)>=100)tags+='<span class="tag len">'+(dl>0?'Longer bill, '+dl+' more days ':'Shorter bill, '+(-dl)+' fewer days ')+sg(last.len)+'</span>';
+ const tr=rows.slice(-12).reverse().map(r=>{const dd=r.b.days-r.p.days;return '<tr><td>'+sl(r.b.start,r.b.end)+'</td><td>'+usd0(r.b.amt)+'</td><td><b>'+sg(r.d)+'</b></td><td class="tar">'+sg(r.tar)+'</td><td class="'+cl(r.use)+'">'+sg(r.use)+'</td><td class="len">'+sg(r.len)+(dd?' <span class="small">('+(dd>0?'+':'&minus;')+Math.abs(dd)+'d)</span>':'')+'</td></tr>'}).join('');
+ return '<section class="card"><h2>Why the bill changed</h2><p>Last full 2-month bill <b>'+usd0(last.b.amt)+'</b>, vs the bill before it: <b>'+sg(last.d)+'</b></p><div>'+tags+'</div>'+
+  '<table class="tb why"><tr><th>Bill</th><th>Total</th><th>vs bill before</th><th>Tariff change</th><th>Use</th><th>Bill length</th></tr>'+tr+'</table>'+
+  '<ul class="plain small muted" style="margin-top:10px"><li><span class="tag tar">Tariff change</span>LADWP changed the Tier 1 rate printed on the bill.</li>'+
+  '<li><span class="tag up">More use</span><span class="tag dn">Less use</span>more or less use per day, including use that went into Tier 2.</li>'+
+  '<li><span class="tag len">Bill length</span>the bill covered more or fewer days than the one before.</li><li>How: tariff = the bill before, priced at the new Tier 1 rate. Bill length = that, scaled to the new number of days. Use = what is left, so fixed fees and taxes count there too.</li></ul></section>';
 }
 const arrow=v=>{if(!isFinite(v))return '<span class="chg2 muted">'+NA+'</span>';const up=v>=0,c=up?'#A3402F':'#2E7D4F';return '<span class="chg2" style="color:'+c+'"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="'+(up?'M5 1 L9 8 L1 8 Z':'M5 9 L9 2 L1 2 Z')+'" fill="'+c+'"/></svg> '+(up?'+':'&minus;')+Math.abs(Math.round(v))+'%</span>'};
 const sl2=(a,e)=>{const A=new Date(dn(a)*864e5),E=new Date(dn(e)*864e5);return MSH[A.getUTCMonth()]+' '+A.getUTCDate()+' &ndash; '+MSH[E.getUTCMonth()]+' '+E.getUTCDate()+', '+E.getUTCFullYear()}; // dates as printed on the bills
@@ -281,12 +291,13 @@ function vOverview(){
  const lb=B[B.length-1],inW=b=>inPer(b.paid),T={t:sumB(inW,b=>b.amt),a:sumB(inW,b=>b.sp.a),c:sumB(inW,b=>b.sp.c),h:sumB(inW,b=>b.sp.h)};
  const avgK=k=>T[k]/12,lastK=k=>(k==='t'?lb.amt:lb.sp[k])/2,last=lastK('t'),avg=avgK('t'),pct=(last-avg)/avg*100;
  const sel='<label class="small muted" for="per">Average over</label> <select id="per" data-act="per" style="min-height:44px;font:inherit;border:1px solid var(--border);border-radius:10px;padding:4px 8px;background:#fff;color:var(--ink)">'+PERS.map(o=>'<option value="'+o[0]+'"'+(S.per===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
- const late=dn(D.updated)>dn(lb.end)+61+3,big=pct>=0,ac=big?'#A3402F':'#2E7D4F';
- let h='<section class="card ovc two"><div class="uname o-name">Electricity</div><ul class="incl o-list"><li><span class="dot" style="background:#E69F00"></span><span><b>LADWP</b> <span class="muted">'+sl2(lb.start,lb.end)+'</span>'+(late?' <span class="miss">next bill not on file yet</span>':'')+'</span></li></ul>'+'<div class="o-num"><p class="muted small" style="margin:10px 0 2px">Last bill, per month</p><div class="big">'+usd0(last)+'</div>'+
+ const late=dn(D.updated)>dn(lb.end)+61,big=pct>=0,ac=big?'#A3402F':'#2E7D4F';
+ let h='<section class="card ovc two"><div class="uname o-name">Electricity</div>'+'<div class="o-num"><p class="muted small" style="margin:10px 0 2px">Last bill, per month</p><div class="big">'+usd0(last)+'</div>'+
   '<div class="bigchg" style="color:'+ac+'"><svg width="18" height="18" viewBox="0 0 10 10" aria-hidden="true"><path d="'+(big?'M5 1 L9 8 L1 8 Z':'M5 9 L9 2 L1 2 Z')+'" fill="'+ac+'"/></svg>'+(big?'Up ':'Down ')+Math.abs(Math.round(pct))+'% <span>vs average</span></div>'+
   '<div class="avgline2">Average per month, '+(S.per==='l12'?'last 12 months':S.per)+': <b>'+usd0(avg)+'</b></div></div>'+
+  '<ul class="incl o-list"><li><span><b>LADWP bill</b>: '+sl2(lb.start,lb.end)+(late?' <span class="miss">next bill not on file yet</span>':'')+'</span></li></ul>'+
   '<details class="info o-info"><summary><span class="ic" aria-hidden="true">i</span>How these numbers work</summary><div class="small muted">'+
-   '<p>Full bill: <b>'+usd(lb.amt)+'</b> for '+lb.days+' days ('+sl2(lb.start,lb.end)+'), tax included. LADWP bills every 2 months, so it is shown divided by 2.</p>'+
+   '<p>Full bill: <b>'+usd(lb.amt)+'</b> for '+lb.days+' days, tax included. LADWP bills every 2 months, so it is shown divided by 2.</p>'+
    '<p>Average = all bills dated in the period divided by 12 ('+B.filter(inW).length+' bills). The arrow compares the last bill per month with that average.'+(S.per==='2025'?' The first bill starts Jan 7, 2025.':'')+'</p>'+sel+'</div></details>'+
   '<div class="o-tab"><h3>Last bill by use, per month</h3><table class="tb ovt"><tr><th></th><th>Last bill /mo</th><th>Average /mo</th><th></th></tr>';
  ['a','c','h'].forEach(k=>{h+='<tr><td>'+sw(k)+NAME[k]+'</td><td>'+usd0(lastK(k))+'</td><td>'+usd0(avgK(k))+'</td><td>'+arrow(avgK(k)>0?(lastK(k)-avgK(k))/avgK(k)*100:NaN)+'</td></tr>'});
@@ -295,14 +306,14 @@ function vOverview(){
  const r6=B.slice(-6),cyc=Math.round(r6.reduce((a,b)=>a+b.days,0)/r6.length);
  const d=new Date((dn(lb.end)+cyc)*864e5),nextTxt=MSH[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear();
  const plist='<ul class="plain small">'+B.slice(-6).reverse().map(b=>'<li>'+sl2(b.start,b.end)+' ('+b.days+' days)</li>').join('')+'</ul>';
- h+='<section class="card"><h2>Billing dates</h2><table class="tb bd"><tr><th>Last period</th><th>Next bill expected</th></tr><tr><td>'+sl2(lb.start,lb.end)+'</td><td>about '+nextTxt+'</td></tr></table>'+
-  '<div class="note"><b>Current bill ('+fd(FC.start)+' to about '+fd(FC.end)+'): estimate '+usd0(FC.amt)+'</b><br><span class="small">About '+usd0(FC.amt/2)+' a month. Estimated use '+ni.format(FC.kwh)+' kWh, '+ni.format(FC.car)+' kWh of it car charging. This is an estimate, not a bill: 7.1 kWh a day always on, plus AC hours and charger kWh, at the Oct 1 bill rates.</span></div>'+
+ h+='<section class="card"><h2>Billing dates</h2><p>Next bill expected: <b>'+nextTxt+'</b> <span class="small muted">(every 2 months)</span></p>'+
+  '<div class="note"><b>Current bill ('+fd(FC.start)+' to about '+fd(FC.end)+'): estimate '+usd0(FC.amt)+'</b><br><span class="small">'+usd0(FC.amt/2)+' a month (estimate). Estimated use '+ni.format(FC.kwh)+' kWh, '+ni.format(FC.car)+' kWh of it car charging. This is an estimate, not a bill: 7.1 kWh a day always on, plus AC hours and charger kWh, at the Oct 1 bill rates.</span></div>'+
   '<details class="row"><summary><span class="t"><b>Recent billing periods</b></span></summary><div class="body">'+plist+'</div></details>'+
   '<p class="hint">The next date is an estimate from the usual cycle length ('+cyc+' days).</p></section>';
  const tr=trendChart();LINES[tr.id]=tr;
  h+=whyBlock();
  h+='<section class="card"><h2>Monthly cost trend</h2>'+seg('tr',TR,S.tr)+'<p class="small muted" style="margin:8px 0 0">Tap the chart to read a month.</p>'+lineBlock(tr.id,tr).replace('<h3>'+esc(tr.title)+'</h3>','')+
-  (TRC.length?'<details class="row" open><summary><span class="t"><b>Rate increases on the chart ('+TRC.length+')</b><span class="small muted">Tier 1 price before tax, printed on the bills. Steps of 3% or more vs the bill before.</span></span></summary><div class="body"><ul class="rcl">'+TRC.map(r=>'<li><span class="rn" style="background:#A3402F">'+r.n+'</span><span>'+esc(r.when)+': '+(r.from*100).toFixed(1)+'&cent; &rarr; '+(r.to*100).toFixed(1)+'&cent; per kWh <b>+'+Math.round((r.to/r.from-1)*100)+'%</b></span></li>').join('')+'</ul></div></details>':'')+
+  (TRC.length?'<details class="row" open><summary><span class="t"><b>Tariff increases on the chart ('+TRC.length+')</b><span class="small muted">Tier 1 price before tax, printed on the bills. Steps of 3% or more vs the bill before.</span></span></summary><div class="body"><ul class="rcl">'+TRC.map(r=>'<li><span class="rn" style="background:#C99A06">'+r.n+'</span><span><span class="tag tar">Tariff change</span>'+esc(r.when)+': '+(r.from*100).toFixed(1)+'&cent; &rarr; '+(r.to*100).toFixed(1)+'&cent; per kWh <b>+'+Math.round((r.to/r.from-1)*100)+'%</b></span></li>').join('')+'</ul></div></details>':'')+
   '<p class="hint">Each bill is spread over the days it covers, so a 2-month bill shows as two months. The car line starts Aug 2025, when the charger meter began. Months not fully covered by bills are left out.</p></section>';
  return h;
 }
@@ -388,7 +399,7 @@ function vBills(){
  B.slice().sort((a,b)=>a.paid<b.paid?1:-1).forEach(b=>{const m=b.paid.slice(0,7);if(!G.has(m))G.set(m,[]);G.get(m).push(b)});
  let h='<section class="card"><h2>By month</h2><p class="small muted">Grouped by the month the bill ended (treated as paid). Tap a bill for details. Changes are compared with the previous bill.</p>';
  G.forEach((rs,m)=>{
-  h+='<div class="mhd"><b>'+MONTHS[+m.slice(5)-1]+' '+m.slice(0,4)+'</b><b>'+usd(rs.reduce((a,b)=>a+b.amt,0))+'</b></div>';
+  h+='<div class="mhd"><b>'+MONTHS[+m.slice(5)-1]+' '+m.slice(0,4)+'</b><b>'+(rs.length>1?usd(rs.reduce((a,b)=>a+b.amt,0)):'')+'</b></div>';
   rs.forEach(b=>{h+='<details class="row"><summary><span class="t"><b>'+esc(srange(b.start,b.end))+'</b>'+changeNotes(b)+'</span><span class="a">'+usd(b.amt)+'</span></summary><div class="body">'+billLines(b)+'</div></details>'});
  });
  return h+'<p class="hint">Price per kWh = bill total divided by kWh, so fixed fees and tax are included. Use is per day because bills cover different numbers of days. Changes under 5% (price) or 10% (use) are not shown.</p></section>';
